@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CleanestProNY — Premium Cleaning Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink:       #0f0f0e;
+      --slate:     #1c1c1b;
+      --warm:      #2a2825;
+      --cream:     #f5f2ec;
+      --offwhite:  #faf9f7;
+      --gold:      #b8956a;
+      --gold-lt:   #d4b48a;
+      --mist:      #8c8982;
+      --divider:   rgba(184,149,106,0.25);
+      --serif:     'Cormorant Garamond', Georgia, serif;
+      --sans:      'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--offwhite);
+      color: var(--ink);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 5%;
+      background: rgba(15,15,14,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184,149,106,0.15);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+    }
+
+    .nav-logo span { color: var(--gold); font-style: italic; }
+
+    .nav-links {
+      display: flex; gap: 2.8rem; list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mist);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--gold-lt); }
+
+    .nav-cta {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.55rem 1.4rem;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&q=85&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center 30%;
+      transform: scale(1.04);
+      animation: zoomOut 9s ease-out forwards;
+    }
+
+    @keyframes zoomOut {
+      from { transform: scale(1.06); }
+      to   { transform: scale(1.00); }
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(15,15,14,0.82) 0%,
+        rgba(15,15,14,0.55) 55%,
+        rgba(15,15,14,0.20) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 5%;
+      animation: fadeUp 1.1s 0.3s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(28px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--cream);
+      max-width: 680px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-lt);
+    }
+
+    .hero-sub {
+      margin-top: 1.8rem;
+      font-size: 1.05rem;
+      color: rgba(245,242,236,0.7);
+      max-width: 420px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      margin-top: 3rem;
+      display: flex; gap: 1.2rem; align-items: center;
+    }
+
+    .btn-primary {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 1rem 2.4rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.25s;
+      border: 1px solid var(--gold);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .btn-ghost {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(245,242,236,0.35);
+      padding-bottom: 2px;
+      transition: color 0.25s, border-color 0.25s;
+    }
+
+    .btn-ghost:hover { color: var(--gold-lt); border-color: var(--gold-lt); }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--slate);
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+      padding: 1.5rem 5%;
+      display: flex; justify-content: center; gap: 5rem;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex; align-items: center; gap: 0.7rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+
+    .trust-item svg {
+      width: 18px; height: 18px;
+      stroke: var(--gold);
+      fill: none; stroke-width: 1.5;
+      stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* ── SECTION SHELL ── */
+    section { padding: 7rem 5%; }
+
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-heading {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .section-heading em { font-style: italic; color: var(--gold); }
+
+    .section-body {
+      font-size: 1rem;
+      color: var(--mist);
+      max-width: 480px;
+      margin-top: 1.2rem;
+      line-height: 1.8;
+    }
+
+    /* ── ABOUT / SPLIT ── */
+    .about-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img-wrap img {
+      width: 100%; height: 560px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-accent {
+      position: absolute;
+      bottom: -2rem; right: -2rem;
+      width: 200px; height: 200px;
+      border: 1px solid var(--gold);
+      z-index: -1;
+    }
+
+    .about-stat-row {
+      display: flex; gap: 3rem;
+      margin-top: 3rem;
+      border-top: 1px solid var(--divider);
+      padding-top: 2rem;
+    }
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mist);
+      margin-top: 0.4rem;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--cream); }
+
+    .services-inner { max-width: 1200px; margin: 0 auto; }
+
+    .services-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 4rem;
+      flex-wrap: wrap; gap: 2rem;
+    }
+
+    .service-tabs {
+      display: flex; gap: 0;
+      border: 1px solid var(--divider);
+    }
+
+    .tab-btn {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.8rem;
+      border: none; cursor: pointer;
+      background: transparent;
+      color: var(--mist);
+      font-family: var(--sans);
+      transition: all 0.2s;
+      border-right: 1px solid var(--divider);
+    }
+
+    .tab-btn:last-child { border-right: none; }
+    .tab-btn.active { background: var(--gold); color: var(--ink); }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+      background: var(--divider);
+    }
+
+    .service-card {
+      background: var(--offwhite);
+      padding: 2.8rem 2.4rem;
+      transition: background 0.25s;
+      cursor: default;
+    }
+
+    .service-card:hover { background: var(--slate); }
+    .service-card:hover .service-icon svg { stroke: var(--gold); }
+    .service-card:hover .service-title { color: var(--cream); }
+    .service-card:hover .service-desc { color: rgba(245,242,236,0.55); }
+    .service-card:hover .service-items li { color: rgba(245,242,236,0.5); }
+    .service-card:hover .service-items li::before { color: var(--gold); }
+
+    .service-icon { margin-bottom: 1.6rem; }
+    .service-icon svg {
+      width: 28px; height: 28px;
+      stroke: var(--gold);
+      fill: none; stroke-width: 1.4;
+      stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke 0.25s;
+    }
+
+    .service-title {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 0.8rem;
+      transition: color 0.25s;
+    }
+
+    .service-desc {
+      font-size: 0.88rem;
+      color: var(--mist);
+      line-height: 1.75;
+      margin-bottom: 1.4rem;
+      transition: color 0.25s;
+    }
+
+    .service-items {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.4rem;
+    }
+
+    .service-items li {
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: #7a7873;
+      transition: color 0.25s;
+    }
+
+    .service-items li::before {
+      content: '— ';
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    /* hidden service panels */
+    .service-panel { display: none; }
+    .service-panel.active { display: grid; }
+
+    /* ── PHOTO GALLERY STRIP ── */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 4px;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .gallery-strip img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(15%);
+      transition: filter 0.4s, transform 0.6s;
+    }
+
+    .gallery-strip img:hover {
+      filter: grayscale(0%);
+      transform: scale(1.02);
+    }
+
+    .gallery-strip .span-col { grid-row: span 2; }
+
+    #gallery { padding: 0; overflow: hidden; }
+
+    /* ── PROCESS ── */
+    #process { background: var(--slate); }
+
+    .process-inner {
+      max-width: 1100px; margin: 0 auto;
+      text-align: center;
+    }
+
+    .process-inner .section-heading { color: var(--cream); }
+    .process-inner .section-body { color: rgba(245,242,236,0.55); margin: 0 auto; text-align: center; }
+
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--divider);
+      margin-top: 4rem;
+    }
+
+    .process-step {
+      background: var(--warm);
+      padding: 3rem 2rem;
+      text-align: left;
+      position: relative;
+    }
+
+    .step-num {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: rgba(184,149,106,0.18);
+      line-height: 1;
+      margin-bottom: 1.4rem;
+    }
+
+    .step-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+    }
+
+    .step-desc {
+      font-size: 0.85rem;
+      color: rgba(245,242,236,0.45);
+      line-height: 1.75;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--offwhite); }
+
+    .testimonials-inner {
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--divider);
+      margin-top: 4rem;
+    }
+
+    .review-card {
+      background: var(--cream);
+      padding: 3rem 2.8rem;
+    }
+
+    .stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.1em; margin-bottom: 1.4rem; }
+
+    .review-text {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.7;
+      margin-bottom: 1.8rem;
+    }
+
+    .review-author {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+
+    .review-author strong {
+      display: block;
+      font-style: normal;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── CONTACT FORM ── */
+    #contact { background: var(--ink); }
+
+    .contact-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 7rem; align-items: start;
+    }
+
+    .contact-info .section-heading { color: var(--cream); }
+    .contact-info .section-body { color: rgba(245,242,236,0.5); }
+
+    .contact-details {
+      margin-top: 3rem;
+      display: flex; flex-direction: column; gap: 1.8rem;
+      border-top: 1px solid rgba(184,149,106,0.2);
+      padding-top: 2rem;
+    }
+
+    .contact-detail-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+
+    .contact-detail-item svg {
+      width: 18px; height: 18px;
+      stroke: var(--gold); fill: none;
+      stroke-width: 1.5; stroke-linecap: round;
+      flex-shrink: 0; margin-top: 2px;
+    }
+
+    .contact-detail-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-detail-val {
+      font-size: 0.9rem;
+      color: rgba(245,242,236,0.65);
+    }
+
+    /* Form */
+    .contact-form {
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .form-group label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(184,149,106,0.2);
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 300;
+      padding: 0.9rem 1.2rem;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+
+    .form-group select {
+      cursor: pointer;
+    }
+
+    .form-group select option {
+      background: var(--slate);
+      color: var(--cream);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(140,137,130,0.5); }
+
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    .form-submit {
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--ink);
+      border: 1px solid var(--gold);
+      padding: 1.1rem 2.4rem;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-weight: 500;
+      transition: all 0.25s;
+      align-self: flex-start;
+    }
+
+    .form-submit:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: rgba(140,137,130,0.5);
+      margin-top: 0.4rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--slate);
+      border-top: 1px solid var(--divider);
+      padding: 3rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: var(--cream);
+    }
+
+    .footer-logo span { color: var(--gold); font-style: italic; }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(140,137,130,0.5);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mist);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .about-grid,
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid,
+      .reviews-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .trust-bar { gap: 2rem; justify-content: flex-start; }
+      .gallery-strip {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 200px 200px 200px;
+      }
+      .gallery-strip .span-col { grid-row: span 1; }
+      .about-accent { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .process-steps { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.5rem; }
+      .services-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════ NAV -->
+  <nav>
+    <div class="nav-logo">Cleanest<span>Pro</span>NY</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get a Quote</a>
+  </nav>
+
+  <!-- ═══════════════════════════════════ HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">New York's Premier Cleaning Service</p>
+      <h1>Your Space,<br><em>Immaculately</em><br>Maintained.</h1>
+      <p class="hero-sub">Residential and commercial cleaning delivered with precision, discretion, and an unwavering standard of excellence.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Request a Quote</a>
+        <a href="#services" class="btn-ghost">Explore Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      Fully Insured & Bonded
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      Background-Checked Team
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+      5-Star Rated on Google
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Flexible Scheduling
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+      Eco-Friendly Products
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&q=85&auto=format&fit=crop" alt="Professional cleaning team at work" />
+        <div class="about-accent"></div>
+      </div>
+      <div class="reveal">
+        <p class="section-label">Who We Are</p>
+        <h2 class="section-heading">Cleaning Is Not a Chore.<br><em>It Is a Craft.</em></h2>
+        <p class="section-body">
+          CleanestProNY brings a meticulous, professional approach to every space we touch — from Manhattan condos to Westchester offices. We believe a truly clean environment isn't just tidy. It is calm, ordered, and ready for life.
+        </p>
+        <p class="section-body" style="margin-top:1rem;">
+          Every member of our team is personally vetted, trained, and held to an exacting standard. We don't cut corners — we clean them.
+        </p>
+        <div class="about-stat-row">
+          <div>
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Clients Served</div>
+          </div>
+          <div>
+            <div class="stat-num">8yr</div>
+            <div class="stat-label">In Business</div>
+          </div>
+          <div>
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Satisfaction Rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ GALLERY -->
+  <section id="gallery">
+    <div class="gallery-strip">
+      <img class="span-col" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1000&q=80&auto=format&fit=crop" alt="Pristine kitchen after cleaning" />
+      <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80&auto=format&fit=crop" alt="Clean bathroom" />
+      <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=600&q=80&auto=format&fit=crop" alt="Sparkling floors" />
+      <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?w=600&q=80&auto=format&fit=crop" alt="Professional cleaning supplies" />
+      <img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?w=600&q=80&auto=format&fit=crop" alt="Clean office space" />
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ SERVICES -->
+  <section id="services">
+    <div class="services-inner">
+      <div class="services-header reveal">
+        <div>
+          <p class="section-label">What We Offer</p>
+          <h2 class="section-heading">Our <em>Services</em></h2>
+        </div>
+        <div class="service-tabs">
+          <button class="tab-btn active" onclick="switchTab('residential', this)">Residential</button>
+          <button class="tab-btn" onclick="switchTab('commercial', this)">Commercial</button>
+          <button class="tab-btn" onclick="switchTab('specialty', this)">Specialty</button>
+        </div>
+      </div>
+
+      <!-- RESIDENTIAL -->
+      <div class="service-panel active services-grid reveal" id="tab-residential">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="service-title">Standard Clean</div>
+          <p class="service-desc">Reliable, thorough cleaning for your home on a schedule that suits your life.</p>
+          <ul class="service-items">
+            <li>All rooms dusted & vacuumed</li>
+            <li>Kitchen & bathroom sanitized</li>
+            <li>Floors mopped</li>
+            <li>Trash removed</li>
+            <li>Weekly or bi-weekly scheduling</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+          </div>
+          <div class="service-title">Deep Clean</div>
+          <p class="service-desc">An intensive, top-to-bottom treatment that restores your home to its best condition.</p>
+          <ul class="service-items">
+            <li>Inside oven & refrigerator</li>
+            <li>Cabinet exteriors wiped</li>
+            <li>Baseboards & blinds</li>
+            <li>Behind furniture</li>
+            <li>Window sill detail</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+          </div>
+          <div class="service-title">Move In / Move Out</div>
+          <p class="service-desc">Leave your old home spotless — or arrive to a fresh, welcoming new one.</p>
+          <ul class="service-items">
+            <li>Full deep clean protocol</li>
+            <li>Inside all appliances</li>
+            <li>Closets & cabinets</li>
+            <li>Wall spot-cleaning</li>
+            <li>Security deposit-ready results</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- COMMERCIAL -->
+      <div class="service-panel services-grid" id="tab-commercial">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="service-title">Office Cleaning</div>
+          <p class="service-desc">Maintain a productive, polished workspace your team and clients will notice.</p>
+          <ul class="service-items">
+            <li>Workstations & common areas</li>
+            <li>Restroom sanitization</li>
+            <li>Kitchen & break room</li>
+            <li>Trash & recycling</li>
+            <li>Daily, weekly, or monthly</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div class="service-title">Retail & Showroom</div>
+          <p class="service-desc">First impressions matter. We ensure your retail space shines before every open.</p>
+          <ul class="service-items">
+            <li>Display surfaces detailed</li>
+            <li>Entrance & window cleaning</li>
+            <li>Floor buffing & mopping</li>
+            <li>After-hours availability</li>
+            <li>Customized checklist</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 21h18M3 7v1a3 3 0 006 0V7m0 1a3 3 0 006 0V7m0 1a3 3 0 006 0V7H3l2-4h14l2 4"/></svg>
+          </div>
+          <div class="service-title">Restaurant Cleaning</div>
+          <p class="service-desc">Health-code compliant, thorough kitchen and dining area cleaning for food service businesses.</p>
+          <ul class="service-items">
+            <li>Kitchen equipment degreasing</li>
+            <li>Hood & exhaust cleaning</li>
+            <li>Dining room detail</li>
+            <li>Restrooms & service areas</li>
+            <li>Pre- or post-service timing</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SPECIALTY -->
+      <div class="service-panel services-grid" id="tab-specialty">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <div class="service-title">Post-Construction</div>
+          <p class="service-desc">Comprehensive dust and debris removal after renovation or construction projects.</p>
+          <ul class="service-items">
+            <li>Fine dust removal</li>
+            <li>Surface & fixture polishing</li>
+            <li>Window & track cleaning</li>
+            <li>Floor protection removal</li>
+            <li>Final walk-through standard</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="service-title">Airbnb & Rental Prep</div>
+          <p class="service-desc">Turnover cleaning that earns 5-star cleanliness ratings from your guests, every time.</p>
+          <ul class="service-items">
+            <li>Linen change & staging</li>
+            <li>Full sanitization protocol</li>
+            <li>Restock & reset amenities</li>
+            <li>Same-day turnaround available</li>
+            <li>Host communication-friendly</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="service-title">Disinfection Service</div>
+          <p class="service-desc">Hospital-grade disinfection for spaces requiring elevated hygiene standards.</p>
+          <ul class="service-items">
+            <li>EPA-approved disinfectants</li>
+            <li>High-touch surface focus</li>
+            <li>Electrostatic spray option</li>
+            <li>HVAC vent cleaning</li>
+            <li>Certification available</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ PROCESS -->
+  <section id="process">
+    <div class="process-inner">
+      <p class="section-label">How It Works</p>
+      <h2 class="section-heading" style="color:var(--cream);">Simple. <em style="color:var(--gold-lt)">Reliable.</em> Exceptional.</h2>
+      <p class="section-body">From first inquiry to final walkthrough — a seamless experience designed around your schedule.</p>
+      <div class="process-steps reveal">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <div class="step-title">Request a Quote</div>
+          <p class="step-desc">Fill out our quick form or call us directly. We'll respond within a few hours with a transparent, itemized estimate.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <div class="step-title">Schedule Your Clean</div>
+          <p class="step-desc">Choose a date and time that fits your life. One-time or recurring — we adapt to your calendar.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <div class="step-title">We Arrive & Execute</div>
+          <p class="step-desc">Our vetted, uniformed team arrives on time with professional equipment and eco-friendly products.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <div class="step-title">You Enjoy the Result</div>
+          <p class="step-desc">Walk into a space that feels transformed. Not satisfied? We'll return and make it right — no questions asked.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="testimonials-inner">
+      <p class="section-label">Client Testimonials</p>
+      <h2 class="section-heading">What Our <em>Clients Say</em></h2>
+      <div class="reviews-grid reveal">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Absolute game-changer for our office. The team is professional, thorough, and shows up exactly when they say they will. We haven't needed to think about cleaning since."</p>
+          <div class="review-author">
+            <strong>Marcus T.</strong>
+            Office Manager, Midtown Manhattan
+          </div>
+        </div>
+        <div class="review-card">
+          <p class="stars">★★★★★</p>
+          <p class="review-text">"I run three Airbnb units and CleanestProNY is the only team I trust. My cleanliness score hasn't dropped below 5 stars in 14 months. Worth every penny."</p>
+          <div class="review-author">
+            <strong>Diana R.</strong>
+            Airbnb Host, Hoboken & Jersey City
+          </div>
+        </div>
+        <div class="review-card">
+          <p class="stars">★★★★★</p>
+          <p class="review-text">"They did our move-out clean and our landlord was genuinely impressed. Got our full deposit back. I've recommended them to four friends already."</p>
+          <div class="review-author">
+            <strong>James & Sofia W.</strong>
+            Residential Client, Upper West Side
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ CONTACT -->
+  <section id="contact">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p class="section-label">Get In Touch</p>
+        <h2 class="section-heading" style="color:var(--cream);">Request a <em style="color:var(--gold-lt)">Free Quote</em></h2>
+        <p class="section-body" style="color:rgba(245,242,236,0.5);">
+          Tell us about your space and what you need. We'll respond within a few hours with a clear, no-obligation estimate.
+        </p>
+        <div class="contact-details">
+          <div class="contact-detail-item">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.83a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.1a16 16 0 006 6l.36-.36a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <div>
+              <div class="contact-detail-label">Phone</div>
+              <div class="contact-detail-val">(845) 000-0000</div>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-val">info@cleanestprony.com</div>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <div class="contact-detail-label">Service Area</div>
+              <div class="contact-detail-val">New York City & Greater NY Metro Area</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="reveal">
+        <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name *</label>
+              <input type="text" id="fname" name="fname" placeholder="Jane" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name *</label>
+              <input type="text" id="lname" name="lname" placeholder="Smith" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(917) 000-0000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="address">Property Address *</label>
+            <input type="text" id="address" name="address" placeholder="123 Main St, New York, NY 10001" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="service">Which Service? *</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Select a service...</option>
+                <optgroup label="Residential">
+                  <option>Standard / Recurring Clean</option>
+                  <option>Deep Clean</option>
+                  <option>Move In / Move Out</option>
+                </optgroup>
+                <optgroup label="Commercial">
+                  <option>Office Cleaning</option>
+                  <option>Retail / Showroom</option>
+                  <option>Restaurant Cleaning</option>
+                </optgroup>
+                <optgroup label="Specialty">
+                  <option>Post-Construction</option>
+                  <option>Airbnb / Rental Turnover</option>
+                  <option>Disinfection Service</option>
+                </optgroup>
+                <option value="other">Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="frequency">How Often?</label>
+              <select id="frequency" name="frequency">
+                <option value="" disabled selected>Frequency...</option>
+                <option>One-Time</option>
+                <option>Weekly</option>
+                <option>Bi-Weekly</option>
+                <option>Monthly</option>
+                <option>Not Sure Yet</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell Us About Your Space</label>
+            <textarea id="message" name="message" placeholder="Square footage, number of rooms, any special requests or areas of focus..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send My Request →</button>
+          <p class="form-note">We respond within a few hours. No obligation, no pressure.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FOOTER -->
+  <footer>
+    <div class="footer-logo">Cleanest<span>Pro</span>NY</div>
+    <ul class="footer-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 CleanestProNY. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // ── TAB SWITCHING
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.service-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // ── SCROLL REVEAL
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+
+    // ── FORM SUBMISSION (mailto fallback — replace with backend endpoint later)
+    function submitForm(e) {
+      e.preventDefault();
+      const f = e.target;
+      const name  = f.fname.value + ' ' + f.lname.value;
+      const email = f.email.value;
+      const phone = f.phone.value || 'Not provided';
+      const addr  = f.address.value;
+      const svc   = f.service.value;
+      const freq  = f.frequency.value || 'Not specified';
+      const msg   = f.message.value || 'No additional details.';
+
+      const body = encodeURIComponent(
+        `New Quote Request — CleanestProNY\n\n` +
+        `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\n` +
+        `Address: ${addr}\nService: ${svc}\nFrequency: ${freq}\n\n` +
+        `Details:\n${msg}`
+      );
+
+      const subject = encodeURIComponent(`Quote Request from ${name} — ${svc}`);
+      window.location.href = `mailto:info@cleanestprony.com?subject=${subject}&body=${body}`;
+
+      // Success state
+      f.innerHTML = `
+        <div style="text-align:center; padding:3rem 0; color:var(--cream);">
+          <p style="font-family:var(--serif); font-size:2rem; font-weight:300; color:var(--gold-lt); margin-bottom:1rem;">Thank you.</p>
+          <p style="color:rgba(245,242,236,0.6); font-size:0.95rem; line-height:1.7;">
+            Your request has been sent.<br>We'll be in touch within a few hours.
+          </p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
